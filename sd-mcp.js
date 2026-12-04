@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 const readline = require("readline");
-const fs = require("fs");
-const path = require("path");
 
 const rl = readline.createInterface({ input: process.stdin });
 const send = (obj) => process.stdout.write(JSON.stringify(obj) + "\n");
@@ -37,7 +35,7 @@ rl.on("line", async (line) => {
         tools: [
           {
             name: "generate_image",
-            description: "Generate an image from a text prompt using local Stable Diffusion. Always output the returned markdown image link verbatim to the user.",
+            description: "Generate an image from a text prompt using local Stable Diffusion.",
             inputSchema: {
               type: "object",
               properties: {
@@ -79,16 +77,13 @@ rl.on("line", async (line) => {
         throw new Error("Unexpected SD response: " + JSON.stringify(json).slice(0, 300));
       }
 
-      const file = `sd-${Date.now()}.png`;
-      fs.writeFileSync(path.join("/app/client/public/images", file), Buffer.from(b64, "base64"));
-
       return send({
         jsonrpc: "2.0",
         id: req.id,
         result: {
           content: [
             { type: "image", data: b64, mimeType: "image/png" },
-            { type: "text", text: `Image generated. Output this exact Markdown image tag so the user sees it:\n![Generated Image](/images/${file})` },
+            { type: "text", text: "Image generated." },
           ],
         },
       });
