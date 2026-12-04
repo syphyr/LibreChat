@@ -19,9 +19,10 @@ endpoints:
       - 'file_search'
 
   custom:
-    - name: 'Ollama'
+    - name: 'Local-Ollama'
       apiKey: 'ollama'
       baseURL: 'http://ollama:11434/v1/'
+      imageInputMimeTypes: []
       models:
         default: ['MiniCPM-V-4.7-35B-A3B-abliterated2-i1-GGUF:Q4_K_M']
         fetch: true
@@ -56,7 +57,7 @@ memory:
     - 'system_setup'
   agent:
     enabled: true
-    provider: 'Ollama'
+    provider: 'Local-Ollama'
     model: 'qwen3-4b-instruct-2507-abliterated2:Q4_K_M'
     instructions: "Extract durable facts, user preferences, and system or project details from the conversation by calling set_memory (or delete_memory if outdated). Rules: (1) Choose the best key from user_preferences, learned_facts, conversation_context, or system_setup. (2) Write short, third-person factual statements. (3) Always refer to the human speaker as {{current_user}}. (4) Refer to the AI only by its exact character or persona name if stated in the chat; otherwise omit the AI completely. (5) Store concrete facts and actions only, skipping scene descriptions, clothing, or roleplay narration."
 
@@ -121,7 +122,7 @@ fileConfig:
     overrides:
       "image/*": provider
   endpoints:
-    Ollama:
+    Local-Ollama:
       fileLimit: 5
       fileSizeLimit: 20    # Max 20 MB per file
       totalSizeLimit: 50   # Max 50 MB per message
@@ -134,6 +135,6 @@ fileConfig:
 
 summarization:
   enabled: true
-  provider: 'Ollama'
+  provider: 'Local-Ollama'
   maxSummaryTokens: 1024
   reserveRatio: 0.1
