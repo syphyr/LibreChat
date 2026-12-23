@@ -53,7 +53,7 @@ rl.on("line", async (line) => {
   if (req.method === "tools/call" && req.params?.name === "generate_image") {
     try {
       const args = req.params.arguments || {};
-      const res = await fetch("http://stable-diffusion-vulkan:1234/sdapi/v1/txt2img", {
+      const res = await fetch("http://stable-diffusion-vulkan:8368/sdapi/v1/txt2img", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

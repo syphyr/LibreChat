@@ -4,7 +4,7 @@ cache: true
 endpoints:
   allowedAddresses:
     - 'ollama:11434'
-    - 'stable-diffusion-vulkan:1234'
+    - 'stable-diffusion-vulkan:8368'
     - 'kokoro-fastapi:8880'
     - 'whisper-stt:8000'
     - 'searxng-core:8080'
