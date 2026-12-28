@@ -24,14 +24,14 @@ endpoints:
       baseURL: 'http://ollama:11434/v1/'
       imageInputMimeTypes: []
       models:
-        default: ['Qwen4-35B-A3B-Uncensored2-AtomicChat:AD-IQ4_XS']
+        default: ['Qwen4-35B-A3B-Uncensored2-Heretic-v3:UD-Q4_K_XL']
         fetch: true
       tokenConfig:
         qwen3-4b-instruct-2507-abliterated2:Q4_K_M:
           context: 8192
           prompt: 0
           completion: 0
-        Qwen4-35B-A3B-Uncensored2-AtomicChat:AD-IQ4_XS:
+        Qwen4-35B-A3B-Uncensored2-Heretic-v3:UD-Q4_K_XL:
           context: 40960
           prompt: 0
           completion: 0
